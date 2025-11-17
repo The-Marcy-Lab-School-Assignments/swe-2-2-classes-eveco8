@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -17,8 +18,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
-
----
+**_Factory functions_** let you create multiple **_objects_** with **_similar properties and methods_**. But by duplicating everything, it can slow the program down by taking up memory. Classes are better to use because they _share_ properties and methods instead which makes objects faster, more organized and easier to maintain.
 
 ## Prompt 2
 
@@ -26,8 +26,30 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 2
 
+When deciding to make a property/method private, you should consider how it will be used. If making it public could potentially change important information or break the object then it should be private. Also if the property/method isn't useful to the user directly and is only meant to help the object work then it should be private. For example, in a bank account object, the balance should be private so people can't change it without first using the methods available. This will prevent the account from going negative and breaking the program.
 
----
+```JavaScript
+class BankAccount {
+  #balance; // # makes it private to protect it from unwanted changes
+
+constructor(firstName, lastName, balance) /* makes object */ {
+    this.firstName = firstName
+    this.lastName = lastName
+
+    if(!balance) {
+      this.#balance = 0
+    } else {
+      this.#balance = balance
+    }
+}
+  deposit(amount) /* method to deposit money */ {
+   this.#balance += amount
+}
+  getBalance() /* method to get balance */ {
+    return this.#balance;
+  }
+}
+```
 
 ## Prompt 3
 
@@ -35,7 +57,19 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+A property/method should be made static when it is useful for tasks in all the objects created. For example, if we want a method to greet the user we can make that a static method since it doesn't depend on a specific user's data.
+
+```JavaScript
+class Users {
+  constructor(name) /* makes object */{
+    this.name = name
+  }
+
+  static greet() /* Greets everyone instead of each individual person */{
+    console.log('Hello, everyone!')
+  }
+}
+```
 
 ## Prompt 4
 
@@ -56,3 +90,5 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+The mistake is that the `listSecrets()` method returns the original array. This is a problem because anyone who calls the method will get full access to the array and be able to change it which means the secrets isn't fully private and even with the `#`. One way to fix this is to make a copy of the array using the **_spread operator_** (`...`) then returning that so the original data cannot be modified externally.
